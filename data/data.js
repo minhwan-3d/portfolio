@@ -1,0 +1,98 @@
+/* ==========================================================================
+   포트폴리오 내용 파일  (이 파일만 수정하면 사이트 내용이 바뀝니다)
+
+   - 글자는 따옴표 "" 안에 적습니다. 항목 사이에는 쉼표(,)를 꼭 넣어주세요.
+   - [대괄호]로 적힌 글은 "아직 입력하지 않음"을 뜻하는 자리표시입니다.
+     실제 내용으로 바꾸면 자동으로 정상 표시됩니다.
+   - 이미지 파일은 assets/works/작품id/ 폴더에 넣고, 아래에는 파일 이름만 적으면 됩니다.
+   - 올려주신 이미지와 영상은 원본 그대로 표시됩니다 (사이트가 파일을 변형하지 않습니다).
+   ========================================================================== */
+
+window.SITE_DATA = {
+
+  /* ---------- 기본 정보 ---------- */
+  name: { ko: "이민환", en: "Lee Min Hwan" },
+
+  hero: {
+    eyebrow: "3D ARTIST PORTFOLIO",
+    tagline: "3D Character · Environment · Props",
+    image: "",            // 홈 화면 대표 작품. 예: "assets/hero.jpg"  (비워두면 시계 장식만 표시)
+    workId: "old-clock-workshop"   // '대표 작품 보기' 버튼이 열 작품의 id
+  },
+
+  /* ---------- ABOUT ME ---------- */
+  about: {
+    intro: [
+      "[자기소개를 입력하세요. 문단을 나누려면 따옴표로 묶어 쉼표로 구분합니다.]"
+    ],
+    software: [
+      // 예: "Maya", "ZBrush", "Substance 3D Painter", "Marmoset Toolbag", "Unreal Engine"
+      // 사용 가능한 프로그램을 아래에 적어주세요. (지금은 비어 있습니다)
+    ],
+    timeline: [
+      // 학력·경력이 있다면 아래 형식으로 추가하세요. 비워두면 표시되지 않습니다.
+      // { period: "2021 – 2025", title: "학교 또는 회사 이름", desc: "전공 / 역할" },
+    ]
+  },
+
+  resume: "assets/resume.pdf",   // 이력서 PDF를 assets 폴더에 resume.pdf 이름으로 넣으세요
+
+  /* ---------- CONTACT ---------- */
+  contact: {
+    email: "[이메일 주소를 입력하세요]",
+    phone: "[연락처를 입력하세요]",
+    links: [
+      // 예: { label: "ArtStation", url: "https://www.artstation.com/아이디" },
+    ]
+  },
+
+  /* ---------- 카테고리 (순서·이름 변경 가능, id는 바꾸지 마세요) ---------- */
+  categories: [
+    { id: "graduation", title: "GRADUATION PROJECT", ratio: "16/9", layout: "feature" },
+    { id: "character",   title: "CHARACTER",        ratio: "4/5"  },
+    { id: "environment", title: "ENVIRONMENT",      ratio: "16/10" },
+    { id: "props",       title: "WEAPON & PROPS",   ratio: "1/1"  }
+  ],
+
+  /* ---------- 작품 목록 ----------
+     새 작품을 추가하려면 아래 템플릿을 복사해서 works 안에 붙여넣고 값을 바꾸세요.
+
+     {
+       id: "my-work-01",              // 영문 소문자·숫자·하이픈만. 폴더 이름과 같게 (assets/works/my-work-01/)
+       category: "character",         // graduation / character / environment / props 중 하나
+       title: "작품 제목",
+       subtitle: "한 줄 설명 (선택)",
+       year: "2025",                  // 선택
+       tools: ["Maya", "ZBrush"],     // 선택
+       description: "작품 설명",       // 선택. 여러 문단은 ["문단1", "문단2"]
+       cover: "final-01.jpg",         // 목록에 보일 대표 이미지 (비우면 final의 첫 이미지)
+       images: {
+         final:     ["final-01.jpg", "final-02.jpg"],      // 최종 렌더링
+         wireframe: ["wire-01.jpg"],                       // 와이어프레임
+         uv:        ["uv-01.jpg"],                         // UV
+         texture:   ["tex-01.jpg"]                         // 텍스처
+         // 설명을 붙이려면: { src: "final-01.jpg", caption: "정면 샷" }
+       },
+       videos: ["https://www.youtube.com/watch?v=영상ID"]   // 유튜브 링크 (선택)
+     },
+  */
+  works: [
+    {
+      id: "old-clock-workshop",
+      category: "graduation",
+      title: "낡은 시계공방",
+      subtitle: "졸업작품 · Graduation Project",
+      year: "",
+      tools: [],
+      description: "[작품 설명을 입력하세요]",
+      cover: "",
+      images: {
+        final: [],
+        wireframe: [],
+        uv: [],
+        texture: []
+      },
+      videos: []    // 게임 플레이 영상 유튜브 링크를 여기에 추가
+    }
+  ]
+};
