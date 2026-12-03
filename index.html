@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이민환 Lee Min Hwan — 3D Artist Portfolio</title>
+<meta name="description" content="이민환 Lee Min Hwan 3D 아트 포트폴리오 — 졸업작품 낡은 시계공방, 캐릭터, 배경, 무기 및 소품 모델링">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이민환 Lee Min Hwan — 3D Artist Portfolio">
+<meta property="og:description" content="졸업작품 낡은 시계공방 · 캐릭터 · 배경 · 무기 및 소품 모델링">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="맨 위로">LEE MIN HWAN</a>
+  <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+    <a href="#home" data-s="home">HOME</a>
+    <a href="#about" data-s="about">ABOUT</a>
+    <a href="#graduation" data-s="graduation">PROJECT</a>
+    <a href="#character" data-s="character">CHARACTER</a>
+    <a href="#environment" data-s="environment">ENVIRONMENT</a>
+    <a href="#props" data-s="props">PROPS</a>
+    <a href="#contact" data-s="contact">CONTACT</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <svg class="hero-art" id="heroArt" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"></svg>
+    <div class="hero-inner">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 class="hero-name"><span class="ko" id="nameKo"></span><span class="en" id="nameEn"></span></h1>
+      <p class="tagline" id="tagline"></p>
+      <a class="btn" id="heroCta" href="#graduation">대표 작품 보기</a>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="아래로 스크롤"><span>SCROLL</span><i></i></a>
+  </section>
+
+  <section id="about" class="section">
+    <div class="wrap">
+      <header class="sec-head reveal"><span class="num">I</span><h2>ABOUT ME</h2></header>
+      <div class="about-grid">
+        <div class="about-text reveal" id="aboutText"></div>
+        <div class="about-side reveal">
+          <h3 class="label">SOFTWARE</h3>
+          <ul class="soft" id="softList"></ul>
+          <div id="timeline"></div>
+          <a class="btn ghost" id="resumeBtn" href="assets/resume.pdf" download>이력서 PDF 다운로드</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="graduation" class="section alt">
+    <div class="wrap">
+      <header class="sec-head reveal"><span class="num">II</span><h2>GRADUATION PROJECT</h2></header>
+      <div id="gradGrid"></div>
+    </div>
+  </section>
+
+  <section id="character" class="section">
+    <div class="wrap">
+      <header class="sec-head reveal"><span class="num">III</span><h2>CHARACTER</h2></header>
+      <div class="grid" id="grid-character"></div>
+    </div>
+  </section>
+
+  <section id="environment" class="section alt">
+    <div class="wrap">
+      <header class="sec-head reveal"><span class="num">IV</span><h2>ENVIRONMENT</h2></header>
+      <div class="grid" id="grid-environment"></div>
+    </div>
+  </section>
+
+  <section id="props" class="section">
+    <div class="wrap">
+      <header class="sec-head reveal"><span class="num">V</span><h2>WEAPON &amp; PROPS</h2></header>
+      <div class="grid" id="grid-props"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt contact">
+    <div class="wrap">
+      <header class="sec-head reveal"><span class="num">VI</span><h2>CONTACT</h2></header>
+      <div class="contact-list reveal" id="contactList"></div>
+      <a class="btn ghost reveal" id="resumeBtn2" href="assets/resume.pdf" download>이력서 PDF 다운로드</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span id="footName"></span><span>© <span id="year"></span></span></footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1" hidden>
+  <div class="detail-bar">
+    <button class="link-btn" id="dBack"><span aria-hidden="true">←</span> 목록으로</button>
+    <button class="icon-btn" id="dClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="detail-scroll" id="dScroll"><article class="detail-body" id="dBody"></article></div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대 보기" tabindex="-1" hidden>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <div class="lb-top">
+    <span id="lbCount"></span>
+    <div>
+      <button class="icon-btn" id="lbOut" aria-label="축소">−</button>
+      <button class="icon-btn" id="lbIn" aria-label="확대">+</button>
+      <button class="icon-btn" id="lbClose" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <button class="lb-nav prev" id="lbPrev" aria-label="이전 이미지">‹</button>
+  <button class="lb-nav next" id="lbNext" aria-label="다음 이미지">›</button>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script src="data/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
