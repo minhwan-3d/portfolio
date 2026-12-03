@@ -93,7 +93,7 @@ window.SITE_DATA = {
         uv: [],
         texture: []
       },
-      videos: []    // 게임 플레이 영상 유튜브 링크를 여기에 추가
+      videos: [{ url: "https://www.youtube.com/watch?v=kRs-MbcIc2E", title: "낡은 시계공방 — 졸업작품 영상" }]
     }
   ]
 };
