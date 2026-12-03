@@ -86,7 +86,7 @@ window.SITE_DATA = {
       year: "",
       tools: [],
       description: "[작품 설명을 입력하세요]",
-      cover: "",
+      cover: "assets/graduation-thumbnail.png",
       images: {
         final: [],
         wireframe: [],
