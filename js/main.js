@@ -11,12 +11,22 @@
   var cats = D.categories || [];
   var works = D.works || [];
   var TABS = [
+    { key: 'all', label: '전체 보기' },
     { key: 'final', label: '최종 렌더링' },
     { key: 'wireframe', label: '와이어프레임' },
     { key: 'uv', label: 'UV' },
     { key: 'texture', label: '텍스처' },
+    { key: '3d', label: '3D 뷰어' },
     { key: 'video', label: '게임 플레이 영상' }
   ];
+  var IMG_KEYS = [['final', 'FINAL RENDER'], ['wireframe', 'WIREFRAME'], ['uv', 'UV'], ['texture', 'TEXTURE']];
+  function sketchId(w) { var m = String(w.sketchfab || '').match(/([a-f0-9]{32})/); return m ? m[1] : ''; }
+  function tabCount(w, key) {
+    if (key === 'video') return vids(w).length;
+    if (key === '3d') return sketchId(w) ? 1 : 0;
+    if (key === 'all') { var t = 0, k = 0; IMG_KEYS.forEach(function (x) { var n = imgs(w, x[0]).length; t += n; if (n) k++; }); return k >= 2 ? t : 0; }
+    return imgs(w, key).length;
+  }
 
   /* ---------- 자료 도우미 ---------- */
   function resolve(w, src) {
@@ -76,7 +86,9 @@
       im.onload = function () { bg.style.backgroundImage = 'url("' + h.image.replace(/"/g, '%22') + '")'; bg.classList.add('has'); document.body.classList.add('has-hero'); };
       im.src = h.image;
     }
-    buildHeroArt();
+    var em = (D.contact || {}).email;
+    if (!isPh(em)) { var hm = $('#heroMail'); hm.hidden = false; hm.textContent = em; hm.href = 'mailto:' + em; }
+    buildHeroArt(); buildCorners();
   }
 
   /* 시계공방 컨셉: 문자판 눈금 + 맞물린 톱니바퀴 + 초침 (스크롤하면 톱니가 함께 돈다) */
@@ -115,6 +127,45 @@
     var y = window.pageYOffset;
     if (y > innerHeight * 1.5) return;
     gearsEls.forEach(function (g) { g.el.setAttribute('transform', 'rotate(' + (y * g.k).toFixed(2) + ' ' + g.cx.toFixed(1) + ' ' + g.cy.toFixed(1) + ')'); });
+  }
+
+  /* 모서리 톱니: 꽉 찬 톱니바퀴 두 쌍이 계속 천천히 돌고, 스크롤하면 더 빨리 돈다 */
+  var cornerGears = [];
+  function solidGear(cx, cy, teeth, ro, ri, hole) {
+    var step = Math.PI * 2 / teeth, d = '';
+    function pts(i) { var a = i * step; return [[ri, a - step * .3], [ro, a - step * .17], [ro, a + step * .17], [ri, a + step * .3]].map(function (q) { return [cx + q[0] * Math.cos(q[1]), cy + q[0] * Math.sin(q[1])]; }); }
+    for (var i = 0; i < teeth; i++) {
+      var p = pts(i), n = pts((i + 1) % teeth)[0];
+      d += (i ? 'L' : 'M') + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1) + 'L' + p[1][0].toFixed(1) + ' ' + p[1][1].toFixed(1) + 'L' + p[2][0].toFixed(1) + ' ' + p[2][1].toFixed(1) + 'L' + p[3][0].toFixed(1) + ' ' + p[3][1].toFixed(1) + 'A' + ri + ' ' + ri + ' 0 0 1 ' + n[0].toFixed(1) + ' ' + n[1].toFixed(1);
+    }
+    d += 'Z M' + (cx + hole) + ' ' + cy + 'A' + hole + ' ' + hole + ' 0 1 0 ' + (cx - hole) + ' ' + cy + 'A' + hole + ' ' + hole + ' 0 1 0 ' + (cx + hole) + ' ' + cy + 'Z';
+    return '<path class="cg" fill-rule="evenodd" d="' + d + '"/><circle class="cg-ring" cx="' + cx + '" cy="' + cy + '" r="' + (hole * 1.9) + '"/>';
+  }
+  function gearPair(cls, vb, big, small) {
+    // big, small = {cx,cy,t,ro,ri,h}; 두 톱니는 가로로 맞물림. 작은 톱니는 반 칸 어긋나게 시작
+    var svg = '<svg class="' + cls + '" viewBox="0 0 ' + vb + ' ' + vb + '"><g id="' + cls + 'A">' + solidGear(big.cx, big.cy, big.t, big.ro, big.ri, big.h) + '</g><g id="' + cls + 'B">' + solidGear(small.cx, small.cy, small.t, small.ro, small.ri, small.h) + '</g></svg>';
+    return svg;
+  }
+  function buildCorners() {
+    var box = $('#cornerGears');
+    box.innerHTML =
+      gearPair('br', 560, { cx: 420, cy: 420, t: 12, ro: 160, ri: 138, h: 46 }, { cx: 172, cy: 420, t: 8, ro: 107, ri: 92, h: 30 }) +
+      gearPair('tl', 420, { cx: 70, cy: 70, t: 10, ro: 130, ri: 112, h: 38 }, { cx: 263, cy: 70, t: 6, ro: 82, ri: 66, h: 22 });
+    cornerGears = [
+      { a: $('#brA'), b: $('#brB'), ca: [420, 420], cb: [172, 420], ta: 12, tb: 8, dir: 1, idle: 2.2 },
+      { a: $('#tlA'), b: $('#tlB'), ca: [70, 70], cb: [263, 70], ta: 10, tb: 6, dir: -1, idle: 2.6 }
+    ];
+    requestAnimationFrame(spinCorners);
+  }
+  var t0 = performance.now();
+  function spinCorners(now) {
+    var y = window.pageYOffset, t = reduce ? 0 : (now - t0) / 1000;
+    cornerGears.forEach(function (g) {
+      var al = g.dir * (t * g.idle + y * .045), be = -al * g.ta / g.tb + 180 / g.tb;
+      g.a.setAttribute('transform', 'rotate(' + al.toFixed(2) + ' ' + g.ca[0] + ' ' + g.ca[1] + ')');
+      g.b.setAttribute('transform', 'rotate(' + be.toFixed(2) + ' ' + g.cb[0] + ' ' + g.cb[1] + ')');
+    });
+    if (!reduce) requestAnimationFrame(spinCorners);
   }
 
   /* ---------- ABOUT / CONTACT ---------- */
@@ -192,7 +243,7 @@
     var wasOpen = !detail.hidden;
     if (!wasOpen) state.y = window.pageYOffset;
     state.current = w;
-    var tabs = TABS.filter(function (t) { return t.key === 'video' ? vids(w).length : imgs(w, t.key).length; });
+    var tabs = TABS.filter(function (t) { return tabCount(w, t.key); });
     var meta = '';
     if (w.year) meta += '<div><dt>YEAR</dt><dd>' + esc(w.year) + '</dd></div>';
     if (w.role) meta += '<div><dt>ROLE</dt><dd>' + esc(w.role) + '</dd></div>';
@@ -204,7 +255,7 @@
       '<header class="d-head"><p class="eyebrow">' + esc(cat.title || '') + '</p><h2 id="dTitle">' + esc(w.title) + '</h2>' + (w.subtitle ? '<p class="sub">' + esc(w.subtitle) + '</p>' : '') + (meta ? '<dl class="meta">' + meta + '</dl>' : '') + '</header>' +
       (desc ? '<div class="d-desc">' + desc + '</div>' : '') +
       (tabs.length ? '<div class="tabs" role="tablist">' + tabs.map(function (t) {
-        var n = t.key === 'video' ? vids(w).length : imgs(w, t.key).length;
+        var n = tabCount(w, t.key);
         return '<button class="tab" role="tab" data-tab="' + t.key + '">' + t.label + '<sup>' + n + '</sup></button>';
       }).join('') + '</div><div class="panel" id="dPanel" role="tabpanel"></div>' : '<div class="d-empty">' + ph('이미지 준비 중') + '</div>') +
       ((prev || next) ? '<nav class="d-nav" aria-label="이전 다음 작품">' + (prev ? '<a href="#/work/' + encodeURIComponent(prev.id) + '" data-work="' + esc(prev.id) + '"><small>← PREV</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a href="#/work/' + encodeURIComponent(next.id) + '" data-work="' + esc(next.id) + '"><small>NEXT →</small>' + esc(next.title) + '</a>' : '') + '</nav>' : '');
@@ -224,7 +275,20 @@
   function showTab(w, key) {
     $$('.tab', dBody).forEach(function (b) { var on = b.getAttribute('data-tab') === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     var p = $('#dPanel'), html = '';
-    if (key === 'video') {
+    if (key === '3d') {
+      p.innerHTML = '<div class="viewer"><iframe src="https://sketchfab.com/models/' + sketchId(w) + '/embed" title="' + esc(w.title + ' 3D 뷰어') + '" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>';
+    } else if (key === 'all') {
+      var flat = [], off = 0;
+      html = IMG_KEYS.map(function (g) {
+        var l = imgs(w, g[0]); if (!l.length) return '';
+        var h = '<h3 class="grp">' + g[1] + '</h3><div class="shots' + (l.length === 1 ? ' single' : '') + '">' + l.map(function (o, i) {
+          return '<figure class="shot"><button class="shot-btn" data-i="' + (off + i) + '" aria-label="이미지 확대"><img data-fade loading="lazy" src="' + esc(o.src) + '" alt="' + esc(w.title + ' ' + g[0] + ' ' + (i + 1)) + '"></button>' + (o.caption ? '<figcaption>' + esc(o.caption) + '</figcaption>' : '') + '</figure>';
+        }).join('') + '</div>';
+        flat = flat.concat(l); off += l.length; return h;
+      }).join('');
+      p.innerHTML = html; bindImgs(p);
+      $$('.shot-btn', p).forEach(function (b) { b.addEventListener('click', function () { openLB(flat, +b.getAttribute('data-i')); }); });
+    } else if (key === 'video') {
       html = '<div class="videos">' + vids(w).map(function (v) {
         return '<div><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0" title="' + esc(v.title || w.title + ' 영상') + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
           '<div class="vcap"><span>' + esc(v.title) + '</span><a href="' + v.url + '" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div></div>';
@@ -370,7 +434,12 @@
   burger.addEventListener('click', function () { setMenu(!nav.classList.contains('nav-open')); });
   $$('#navLinks a, .brand').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
-  function onScroll() { nav.classList.toggle('solid', window.pageYOffset > 40); onScrollGears(); }
+  function onScroll() {
+    var y = window.pageYOffset, max = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('solid', y > 40); onScrollGears();
+    $('#progress').style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    if (reduce) spinCorners(performance.now());
+  }
   var tick = false;
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; onScroll(); }); } }, { passive: true });
 
