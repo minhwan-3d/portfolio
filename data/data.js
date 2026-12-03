@@ -73,7 +73,8 @@ window.SITE_DATA = {
          texture:   ["tex-01.jpg"]                         // 텍스처
          // 설명을 붙이려면: { src: "final-01.jpg", caption: "정면 샷" }
        },
-       videos: ["https://www.youtube.com/watch?v=영상ID"]   // 유튜브 링크 (선택)
+       videos: ["https://www.youtube.com/watch?v=영상ID"],  // 유튜브 링크 (선택)
+       sketchfab: ""                  // (선택) Sketchfab 3D 모델 링크를 넣으면 '3D 뷰어' 탭이 생깁니다
      },
   */
   works: [
