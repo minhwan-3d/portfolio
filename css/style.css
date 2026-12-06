@@ -103,7 +103,9 @@ main{position:relative;z-index:1}
 .about-text .ph,.ph{color:var(--dim)}
 .about-photo{margin-bottom:28px;max-width:320px}
 .soft{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-bottom:36px}
-.soft li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.04em}
+.soft li{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.04em}
+.soft-icon{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:4px;background:#fff;border-radius:8px;overflow:hidden}
+.soft-icon img{display:block;width:100%;height:100%;object-fit:contain}
 .soft li.ph{grid-column:1/-1;border-bottom:1px solid var(--line)}
 .tl{margin-bottom:36px}
 .tl li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
