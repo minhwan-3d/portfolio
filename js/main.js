@@ -174,7 +174,7 @@
     if (a.photo) html += '<img class="about-photo" src="' + esc(a.photo) + '" alt="' + esc((D.name || {}).ko || '') + '">';
     html += paras(a.intro).map(function (p) { return '<p' + (isPh(p) ? ' class="ph"' : '') + '>' + esc(p) + '</p>'; }).join('');
     t.innerHTML = html || '<p class="ph">[자기소개를 입력하세요]</p>';
-    var sw = (a.software || []).map(function (x) { return '<li>' + esc(typeof x === 'string' ? x : x.name) + '</li>'; }).join('');
+    var sw = (a.software || []).map(function (x) { var o = typeof x === 'string' ? { name: x } : x; return '<li>' + (o.icon ? '<span class="soft-icon"><img src="' + esc(o.icon) + '" alt="" width="36" height="36" loading="lazy"></span>' : '') + '<span>' + esc(o.name) + '</span></li>'; }).join('');
     $('#softList').innerHTML = sw || '<li class="ph">[사용 가능한 프로그램을 입력하세요]</li>';
     var tl = (a.timeline || []);
     $('#timeline').innerHTML = tl.length ? '<h3 class="label">HISTORY</h3><ul class="tl">' + tl.map(function (x) {
