@@ -80,7 +80,7 @@ window.SITE_DATA = {
       "tools": [],
       "description": [
         "숲속을 걷던 소녀는 우연히 낡은 시계공방을 발견한다. 공방 곳곳을 탐험하며 오래된 시계들을 하나씩 작동시킨다. 모든 시계가 함께 울리는 순간, 공방 가득 따뜻한 종소리가 퍼진다.",
-        "배경과 주인공 소녀를 함께 제작한 졸업작품입니다. 아래에서 배경 5개 구도와 캐릭터 3개 구도의 렌더링·원본 폴리곤 엣지 와이어프레임을 비교하고, 캐릭터의 베이스 컬러와 노멀맵을 확인할 수 있습니다."
+        "배경과 주인공 소녀를 함께 제작한 졸업작품입니다. 배경 5개 구도와 캐릭터 3개 구도의 렌더링·원본 폴리곤 엣지 와이어프레임을 비교할 수 있습니다."
       ],
       "cover": "assets/graduation-thumbnail.png",
       "comparisons": [
@@ -184,83 +184,7 @@ window.SITE_DATA = {
           }
         ],
         "uv": [],
-        "texture": [],
-        "basecolor": [
-          {
-            "src": "assets/works/clockwork-girl/character_skin3_BaseMap.webp",
-            "caption": "주인공 소녀 · 피부 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_consultation3_BaseMap.webp",
-            "caption": "주인공 소녀 · 상의 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_Bottoms3_BaseMap.webp",
-            "caption": "주인공 소녀 · 하의 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_shoes3_BaseMap.webp",
-            "caption": "주인공 소녀 · 신발 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_1_BaseMap.webp",
-            "caption": "주인공 소녀 · 머리카락 1 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_2_BaseMap.webp",
-            "caption": "주인공 소녀 · 머리카락 2 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_3_BaseMap.webp",
-            "caption": "주인공 소녀 · 머리카락 3 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_4_BaseMap.webp",
-            "caption": "주인공 소녀 · 머리카락 4 · 베이스 컬러 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_head5_BaseMap.webp",
-            "caption": "주인공 소녀 · 얼굴 · 베이스 컬러 · 2048 × 2048"
-          }
-        ],
-        "normal": [
-          {
-            "src": "assets/works/clockwork-girl/character_skin3_Normal.webp",
-            "caption": "주인공 소녀 · 피부 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_consultation3_Normal.webp",
-            "caption": "주인공 소녀 · 상의 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_Bottoms3_Normal.webp",
-            "caption": "주인공 소녀 · 하의 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_shoes3_Normal.webp",
-            "caption": "주인공 소녀 · 신발 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_1_Normal.webp",
-            "caption": "주인공 소녀 · 머리카락 1 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_2_Normal.webp",
-            "caption": "주인공 소녀 · 머리카락 2 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_3_Normal.webp",
-            "caption": "주인공 소녀 · 머리카락 3 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_hair_4_Normal.webp",
-            "caption": "주인공 소녀 · 머리카락 4 · 노멀맵 · 2048 × 2048"
-          },
-          {
-            "src": "assets/works/clockwork-girl/character_head5_Normal.webp",
-            "caption": "주인공 소녀 · 얼굴 · 노멀맵 · 2048 × 2048"
-          }
-        ]
+        "texture": []
       },
       "videos": [
         {
@@ -348,95 +272,6 @@ window.SITE_DATA = {
                 {
                   "src": "assets/works/clockwork-girl/06_threequarter_wireframe.webp",
                   "caption": "주인공 소녀 · 사선 · 원본 폴리곤 엣지"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "캐릭터 텍스처 맵",
-          "groups": [
-            {
-              "title": "베이스 컬러",
-              "ratio": "1/1",
-              "images": [
-                {
-                  "src": "assets/works/clockwork-girl/character_skin3_BaseMap.webp",
-                  "caption": "주인공 소녀 · 피부 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_consultation3_BaseMap.webp",
-                  "caption": "주인공 소녀 · 상의 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_Bottoms3_BaseMap.webp",
-                  "caption": "주인공 소녀 · 하의 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_shoes3_BaseMap.webp",
-                  "caption": "주인공 소녀 · 신발 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_1_BaseMap.webp",
-                  "caption": "주인공 소녀 · 머리카락 1 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_2_BaseMap.webp",
-                  "caption": "주인공 소녀 · 머리카락 2 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_3_BaseMap.webp",
-                  "caption": "주인공 소녀 · 머리카락 3 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_4_BaseMap.webp",
-                  "caption": "주인공 소녀 · 머리카락 4 · 베이스 컬러 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_head5_BaseMap.webp",
-                  "caption": "주인공 소녀 · 얼굴 · 베이스 컬러 · 2048 × 2048"
-                }
-              ]
-            },
-            {
-              "title": "노멀맵",
-              "ratio": "1/1",
-              "images": [
-                {
-                  "src": "assets/works/clockwork-girl/character_skin3_Normal.webp",
-                  "caption": "주인공 소녀 · 피부 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_consultation3_Normal.webp",
-                  "caption": "주인공 소녀 · 상의 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_Bottoms3_Normal.webp",
-                  "caption": "주인공 소녀 · 하의 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_shoes3_Normal.webp",
-                  "caption": "주인공 소녀 · 신발 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_1_Normal.webp",
-                  "caption": "주인공 소녀 · 머리카락 1 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_2_Normal.webp",
-                  "caption": "주인공 소녀 · 머리카락 2 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_3_Normal.webp",
-                  "caption": "주인공 소녀 · 머리카락 3 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_hair_4_Normal.webp",
-                  "caption": "주인공 소녀 · 머리카락 4 · 노멀맵 · 2048 × 2048"
-                },
-                {
-                  "src": "assets/works/clockwork-girl/character_head5_Normal.webp",
-                  "caption": "주인공 소녀 · 얼굴 · 노멀맵 · 2048 × 2048"
                 }
               ]
             }
