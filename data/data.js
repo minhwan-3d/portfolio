@@ -80,7 +80,7 @@ window.SITE_DATA = {
       "tools": [],
       "description": [
         "숲속을 걷던 소녀는 우연히 낡은 시계공방을 발견한다. 공방 곳곳을 탐험하며 오래된 시계들을 하나씩 작동시킨다. 모든 시계가 함께 울리는 순간, 공방 가득 따뜻한 종소리가 퍼진다.",
-        "배경과 주인공 소녀를 함께 제작한 졸업작품입니다. 배경과 가구, 캐릭터를 같은 구도의 렌더링·원본 폴리곤 엣지 와이어프레임으로 비교할 수 있습니다."
+        "배경과 주인공 소녀를 함께 제작한 졸업작품입니다. 배경과 가구, 시계, 공방 소품, 캐릭터를 같은 구도의 렌더링·원본 폴리곤 엣지 와이어프레임으로 비교할 수 있습니다."
       ],
       "cover": "assets/graduation-thumbnail.png",
       "comparisons": [
@@ -138,6 +138,36 @@ window.SITE_DATA = {
           "final": "assets/works/old-clock-workshop/02_Furniture_B_Render.webp",
           "wireframe": "assets/works/old-clock-workshop/02_Furniture_B_Wireframe.webp",
           "ratio": "3/2"
+        },
+        {
+          "title": "대형 시계",
+          "final": "assets/works/old-clock-workshop/03_Grandfather_Clocks_Render.webp",
+          "wireframe": "assets/works/old-clock-workshop/03_Grandfather_Clocks_Wireframe.webp",
+          "ratio": "2400/1800"
+        },
+        {
+          "title": "벽시계",
+          "final": "assets/works/old-clock-workshop/04_Wall_Clocks_Render.webp",
+          "wireframe": "assets/works/old-clock-workshop/04_Wall_Clocks_Wireframe.webp",
+          "ratio": "2400/1150"
+        },
+        {
+          "title": "탁상시계 · 회중시계",
+          "final": "assets/works/old-clock-workshop/05_Desk_Clocks_Render.webp",
+          "wireframe": "assets/works/old-clock-workshop/05_Desk_Clocks_Wireframe.webp",
+          "ratio": "2400/1100"
+        },
+        {
+          "title": "공방 소품 A",
+          "final": "assets/works/old-clock-workshop/06_Workshop_Storage_Render.webp",
+          "wireframe": "assets/works/old-clock-workshop/06_Workshop_Storage_Wireframe.webp",
+          "ratio": "2400/1600"
+        },
+        {
+          "title": "공방 소품 B",
+          "final": "assets/works/old-clock-workshop/07_Workshop_Small_Render.webp",
+          "wireframe": "assets/works/old-clock-workshop/07_Workshop_Small_Wireframe.webp",
+          "ratio": "2400/1500"
         }
       ],
       "images": {
@@ -167,6 +197,26 @@ window.SITE_DATA = {
           {
             "src": "assets/works/old-clock-workshop/02_Furniture_B_Render.webp",
             "caption": "가구 B · 책상 · 의자 · 스툴 · 수납장 · 렌더링"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/03_Grandfather_Clocks_Render.webp",
+            "caption": "대형 시계 · 렌더링"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/04_Wall_Clocks_Render.webp",
+            "caption": "벽시계 · 렌더링"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/05_Desk_Clocks_Render.webp",
+            "caption": "탁상시계 · 회중시계 · 렌더링"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/06_Workshop_Storage_Render.webp",
+            "caption": "공방 소품 A · 렌더링"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/07_Workshop_Small_Render.webp",
+            "caption": "공방 소품 B · 렌더링"
           }
         ],
         "wireframe": [
@@ -209,6 +259,26 @@ window.SITE_DATA = {
           {
             "src": "assets/works/old-clock-workshop/02_Furniture_B_Wireframe.webp",
             "caption": "가구 B · 책상 · 의자 · 스툴 · 수납장 · 와이어프레임"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/03_Grandfather_Clocks_Wireframe.webp",
+            "caption": "대형 시계 · 와이어프레임"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/04_Wall_Clocks_Wireframe.webp",
+            "caption": "벽시계 · 와이어프레임"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/05_Desk_Clocks_Wireframe.webp",
+            "caption": "탁상시계 · 회중시계 · 와이어프레임"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/06_Workshop_Storage_Wireframe.webp",
+            "caption": "공방 소품 A · 와이어프레임"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/07_Workshop_Small_Wireframe.webp",
+            "caption": "공방 소품 B · 와이어프레임"
           }
         ],
         "uv": [],
@@ -368,6 +438,116 @@ window.SITE_DATA = {
                 {
                   "src": "assets/works/old-clock-workshop/02_Furniture_B_Wireframe.webp",
                   "caption": "가구 B · 책상 · 의자 · 스툴 · 수납장 · 와이어프레임"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "시계",
+          "groups": [
+            {
+              "title": "대형 시계 · 렌더링",
+              "ratio": "2400/1800",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/03_Grandfather_Clocks_Render.webp",
+                  "caption": "대형 시계"
+                }
+              ]
+            },
+            {
+              "title": "대형 시계 · 와이어프레임",
+              "ratio": "2400/1800",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/03_Grandfather_Clocks_Wireframe.webp",
+                  "caption": "대형 시계"
+                }
+              ]
+            },
+            {
+              "title": "벽시계 · 렌더링",
+              "ratio": "2400/1150",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/04_Wall_Clocks_Render.webp",
+                  "caption": "벽시계"
+                }
+              ]
+            },
+            {
+              "title": "벽시계 · 와이어프레임",
+              "ratio": "2400/1150",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/04_Wall_Clocks_Wireframe.webp",
+                  "caption": "벽시계"
+                }
+              ]
+            },
+            {
+              "title": "탁상시계 · 회중시계 · 렌더링",
+              "ratio": "2400/1100",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/05_Desk_Clocks_Render.webp",
+                  "caption": "탁상시계 · 회중시계"
+                }
+              ]
+            },
+            {
+              "title": "탁상시계 · 회중시계 · 와이어프레임",
+              "ratio": "2400/1100",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/05_Desk_Clocks_Wireframe.webp",
+                  "caption": "탁상시계 · 회중시계"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "공방 소품",
+          "groups": [
+            {
+              "title": "공방 소품 A · 렌더링",
+              "ratio": "2400/1600",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/06_Workshop_Storage_Render.webp",
+                  "caption": "공방 소품 A"
+                }
+              ]
+            },
+            {
+              "title": "공방 소품 A · 와이어프레임",
+              "ratio": "2400/1600",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/06_Workshop_Storage_Wireframe.webp",
+                  "caption": "공방 소품 A"
+                }
+              ]
+            },
+            {
+              "title": "공방 소품 B · 렌더링",
+              "ratio": "2400/1500",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/07_Workshop_Small_Render.webp",
+                  "caption": "공방 소품 B"
+                }
+              ]
+            },
+            {
+              "title": "공방 소품 B · 와이어프레임",
+              "ratio": "2400/1500",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/07_Workshop_Small_Wireframe.webp",
+                  "caption": "공방 소품 B"
                 }
               ]
             }
