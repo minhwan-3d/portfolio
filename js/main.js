@@ -75,7 +75,7 @@
     return (w.comparisons || []).map(function (pair) {
       var f = resolve(w, pair.final), wire = resolve(w, pair.wireframe);
       if (!finals.some(function (x) { return x.src === f; }) || !wires.some(function (x) { return x.src === wire; })) return null;
-      return { title: pair.title || '', final: f, wireframe: wire };
+      return { title: pair.title || '', final: f, wireframe: wire, ratio: pair.ratio || w.comparisonRatio || '16/9' };
     }).filter(Boolean);
   }
   function imgs(w, key) {
@@ -551,7 +551,7 @@
       html = '<p class="compare-intro">같은 구도의 최종 렌더링과 와이어프레임을 비교해 보세요. 이미지를 누르면 확대되며, 확대 화면의 좌우 화살표로 두 컷을 번갈아 볼 수 있습니다.</p><div class="comparisons">' + pairs.map(function (pair, i) {
         var title = pair.title || '비교 ' + (i + 1);
         var views = [{ src: pair.final, label: '최종 렌더링' }, { src: pair.wireframe, label: '와이어프레임' }];
-        return '<section class="compare-pair" aria-label="' + esc(title + ' 비교') + '"><h3><span>' + ('0' + (i + 1)).slice(-2) + '</span>' + esc(title) + '</h3><div class="compare-grid">' + views.map(function (view, j) {
+        return '<section class="compare-pair" style="--comparison-ratio:' + esc(pair.ratio) + '" aria-label="' + esc(title + ' 비교') + '"><h3><span>' + ('0' + (i + 1)).slice(-2) + '</span>' + esc(title) + '</h3><div class="compare-grid">' + views.map(function (view, j) {
           var index = comparisonImages.length;
           comparisonImages.push({ src: view.src, caption: title + ' · ' + view.label });
           return '<figure class="compare-figure"><figcaption><span>' + view.label + '</span><small>' + (j ? 'WIREFRAME' : 'FINAL RENDER') + '</small></figcaption><button class="shot-btn" data-i="' + index + '" aria-label="' + esc(title + ' ' + view.label + ' 확대') + '"><img data-fade loading="lazy" src="' + esc(view.src) + '" alt="' + esc(w.title + ' · ' + title + ' · ' + view.label) + '"></button></figure>';
@@ -660,6 +660,7 @@
     if (m) {
 
       var id = decodeURIComponent(m[1]);
+      id = (D.workAliases || {})[id] || id;
 
       var w = works.filter(function (x) { return x.id === id; })[0];
 
