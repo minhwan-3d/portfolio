@@ -80,7 +80,7 @@ window.SITE_DATA = {
       "tools": [],
       "description": [
         "숲속을 걷던 소녀는 우연히 낡은 시계공방을 발견한다. 공방 곳곳을 탐험하며 오래된 시계들을 하나씩 작동시킨다. 모든 시계가 함께 울리는 순간, 공방 가득 따뜻한 종소리가 퍼진다.",
-        "배경과 주인공 소녀를 함께 제작한 졸업작품입니다. 배경 5개 구도와 캐릭터 3개 구도의 렌더링·원본 폴리곤 엣지 와이어프레임을 비교할 수 있습니다."
+        "배경과 주인공 소녀를 함께 제작한 졸업작품입니다. 배경과 가구, 캐릭터를 같은 구도의 렌더링·원본 폴리곤 엣지 와이어프레임으로 비교할 수 있습니다."
       ],
       "cover": "assets/graduation-thumbnail.png",
       "comparisons": [
@@ -112,20 +112,32 @@ window.SITE_DATA = {
         {
           "title": "캐릭터 · 정면",
           "final": "assets/works/clockwork-girl/01_front_render.webp",
-          "wireframe": "assets/works/clockwork-girl/02_front_wireframe.webp",
+          "wireframe": "assets/works/clockwork-girl/02_front_wireframe_white.webp",
           "ratio": "7/9"
         },
         {
           "title": "캐릭터 · 뒷면",
           "final": "assets/works/clockwork-girl/03_back_render.webp",
-          "wireframe": "assets/works/clockwork-girl/04_back_wireframe.webp",
+          "wireframe": "assets/works/clockwork-girl/04_back_wireframe_white.webp",
           "ratio": "7/9"
         },
         {
           "title": "캐릭터 · 사선",
           "final": "assets/works/clockwork-girl/05_threequarter_render.webp",
-          "wireframe": "assets/works/clockwork-girl/06_threequarter_wireframe.webp",
+          "wireframe": "assets/works/clockwork-girl/06_threequarter_wireframe_white.webp",
           "ratio": "7/9"
+        },
+        {
+          "title": "가구 A · 책장 · 수납장 · 사다리 · 테이블",
+          "final": "assets/works/old-clock-workshop/01_Furniture_A_Render.webp",
+          "wireframe": "assets/works/old-clock-workshop/01_Furniture_A_Wireframe.webp",
+          "ratio": "3/2"
+        },
+        {
+          "title": "가구 B · 책상 · 의자 · 스툴 · 수납장",
+          "final": "assets/works/old-clock-workshop/02_Furniture_B_Render.webp",
+          "wireframe": "assets/works/old-clock-workshop/02_Furniture_B_Wireframe.webp",
+          "ratio": "3/2"
         }
       ],
       "images": {
@@ -147,6 +159,14 @@ window.SITE_DATA = {
           {
             "src": "assets/works/clockwork-girl/05_threequarter_render.webp",
             "caption": "주인공 소녀 · 사선 · 최종 렌더링"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/01_Furniture_A_Render.webp",
+            "caption": "가구 A · 책장 · 수납장 · 사다리 · 테이블 · 렌더링"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/02_Furniture_B_Render.webp",
+            "caption": "가구 B · 책상 · 의자 · 스툴 · 수납장 · 렌더링"
           }
         ],
         "wireframe": [
@@ -171,16 +191,24 @@ window.SITE_DATA = {
             "caption": "벽시계 전경 · 와이어프레임"
           },
           {
-            "src": "assets/works/clockwork-girl/02_front_wireframe.webp",
+            "src": "assets/works/clockwork-girl/02_front_wireframe_white.webp",
             "caption": "주인공 소녀 · 정면 · 원본 폴리곤 엣지"
           },
           {
-            "src": "assets/works/clockwork-girl/04_back_wireframe.webp",
+            "src": "assets/works/clockwork-girl/04_back_wireframe_white.webp",
             "caption": "주인공 소녀 · 뒷면 · 원본 폴리곤 엣지"
           },
           {
-            "src": "assets/works/clockwork-girl/06_threequarter_wireframe.webp",
+            "src": "assets/works/clockwork-girl/06_threequarter_wireframe_white.webp",
             "caption": "주인공 소녀 · 사선 · 원본 폴리곤 엣지"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/01_Furniture_A_Wireframe.webp",
+            "caption": "가구 A · 책장 · 수납장 · 사다리 · 테이블 · 와이어프레임"
+          },
+          {
+            "src": "assets/works/old-clock-workshop/02_Furniture_B_Wireframe.webp",
+            "caption": "가구 B · 책상 · 의자 · 스툴 · 수납장 · 와이어프레임"
           }
         ],
         "uv": [],
@@ -313,6 +341,39 @@ window.SITE_DATA = {
           ]
         },
         {
+          "title": "가구",
+          "groups": [
+            {
+              "title": "렌더링",
+              "ratio": "3/2",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/01_Furniture_A_Render.webp",
+                  "caption": "가구 A · 책장 · 수납장 · 사다리 · 테이블 · 렌더링"
+                },
+                {
+                  "src": "assets/works/old-clock-workshop/02_Furniture_B_Render.webp",
+                  "caption": "가구 B · 책상 · 의자 · 스툴 · 수납장 · 렌더링"
+                }
+              ]
+            },
+            {
+              "title": "와이어프레임",
+              "ratio": "3/2",
+              "images": [
+                {
+                  "src": "assets/works/old-clock-workshop/01_Furniture_A_Wireframe.webp",
+                  "caption": "가구 A · 책장 · 수납장 · 사다리 · 테이블 · 와이어프레임"
+                },
+                {
+                  "src": "assets/works/old-clock-workshop/02_Furniture_B_Wireframe.webp",
+                  "caption": "가구 B · 책상 · 의자 · 스툴 · 수납장 · 와이어프레임"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "title": "캐릭터 · 주인공 소녀",
           "groups": [
             {
@@ -338,15 +399,15 @@ window.SITE_DATA = {
               "ratio": "7/9",
               "images": [
                 {
-                  "src": "assets/works/clockwork-girl/02_front_wireframe.webp",
+                  "src": "assets/works/clockwork-girl/02_front_wireframe_white.webp",
                   "caption": "주인공 소녀 · 정면 · 원본 폴리곤 엣지"
                 },
                 {
-                  "src": "assets/works/clockwork-girl/04_back_wireframe.webp",
+                  "src": "assets/works/clockwork-girl/04_back_wireframe_white.webp",
                   "caption": "주인공 소녀 · 뒷면 · 원본 폴리곤 엣지"
                 },
                 {
-                  "src": "assets/works/clockwork-girl/06_threequarter_wireframe.webp",
+                  "src": "assets/works/clockwork-girl/06_threequarter_wireframe_white.webp",
                   "caption": "주인공 소녀 · 사선 · 원본 폴리곤 엣지"
                 }
               ]
@@ -464,15 +525,15 @@ window.SITE_DATA = {
         ],
         "wireframe": [
           {
-            "src": "assets/works/clockwork-girl/02_front_wireframe.webp",
+            "src": "assets/works/clockwork-girl/02_front_wireframe_white.webp",
             "caption": "주인공 소녀 · 정면 · 원본 폴리곤 엣지"
           },
           {
-            "src": "assets/works/clockwork-girl/04_back_wireframe.webp",
+            "src": "assets/works/clockwork-girl/04_back_wireframe_white.webp",
             "caption": "주인공 소녀 · 뒷면 · 원본 폴리곤 엣지"
           },
           {
-            "src": "assets/works/clockwork-girl/06_threequarter_wireframe.webp",
+            "src": "assets/works/clockwork-girl/06_threequarter_wireframe_white.webp",
             "caption": "주인공 소녀 · 사선 · 원본 폴리곤 엣지"
           }
         ],
@@ -557,19 +618,19 @@ window.SITE_DATA = {
         {
           "title": "캐릭터 · 정면",
           "final": "assets/works/clockwork-girl/01_front_render.webp",
-          "wireframe": "assets/works/clockwork-girl/02_front_wireframe.webp",
+          "wireframe": "assets/works/clockwork-girl/02_front_wireframe_white.webp",
           "ratio": "7/9"
         },
         {
           "title": "캐릭터 · 뒷면",
           "final": "assets/works/clockwork-girl/03_back_render.webp",
-          "wireframe": "assets/works/clockwork-girl/04_back_wireframe.webp",
+          "wireframe": "assets/works/clockwork-girl/04_back_wireframe_white.webp",
           "ratio": "7/9"
         },
         {
           "title": "캐릭터 · 사선",
           "final": "assets/works/clockwork-girl/05_threequarter_render.webp",
-          "wireframe": "assets/works/clockwork-girl/06_threequarter_wireframe.webp",
+          "wireframe": "assets/works/clockwork-girl/06_threequarter_wireframe_white.webp",
           "ratio": "7/9"
         }
       ],
@@ -600,15 +661,15 @@ window.SITE_DATA = {
               "ratio": "7/9",
               "images": [
                 {
-                  "src": "assets/works/clockwork-girl/02_front_wireframe.webp",
+                  "src": "assets/works/clockwork-girl/02_front_wireframe_white.webp",
                   "caption": "주인공 소녀 · 정면 · 원본 폴리곤 엣지"
                 },
                 {
-                  "src": "assets/works/clockwork-girl/04_back_wireframe.webp",
+                  "src": "assets/works/clockwork-girl/04_back_wireframe_white.webp",
                   "caption": "주인공 소녀 · 뒷면 · 원본 폴리곤 엣지"
                 },
                 {
-                  "src": "assets/works/clockwork-girl/06_threequarter_wireframe.webp",
+                  "src": "assets/works/clockwork-girl/06_threequarter_wireframe_white.webp",
                   "caption": "주인공 소녀 · 사선 · 원본 폴리곤 엣지"
                 }
               ]
