@@ -272,5 +272,14 @@ window.SITE_DATA = {
   ],
   "workAliases": {
     "clockwork-girl": "old-clock-workshop"
-  }
+  },
+  "sectionCards": [
+    {
+      "id": "old-clock-workshop",
+      "category": "character",
+      "title": "시계공방의 소녀",
+      "subtitle": "졸업작품 「낡은 시계공방」 · 주인공 캐릭터",
+      "cover": "assets/works/clockwork-girl/01_front_render.webp"
+    }
+  ]
 };
