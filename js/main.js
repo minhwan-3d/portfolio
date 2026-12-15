@@ -488,12 +488,21 @@
 
     var prev = same[i - 1], next = same[i + 1];
 
+    var processTools = '';
+    if (w.id === 'old-clock-workshop' && w.productionProcess) {
+      var icons = [['maya', 'Maya'], ['zbrush', 'ZBrush'], ['photoshop', 'Photoshop'],
+        ['substance-painter', 'Substance 3D Painter'], ['unity', 'Unity']];
+      processTools = '<div><h3>사용 툴</h3><ul style="display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,14px);list-style:none;margin:6px 0 0;padding:0">' +
+        icons.map(function (tool) {
+          return '<li class="soft-icon" title="' + tool[1] + '"><img src="assets/software/' + tool[0] + '.png" alt="' + tool[1] + '" width="36" height="36"></li>';
+        }).join('') + '</ul></div>';
+    }
     dBody.innerHTML =
 
       '<header class="d-head"><p class="eyebrow">' + esc(cat.title || '') + '</p><h2 id="dTitle">' + esc(w.title) + '</h2>' + (w.subtitle ? '<p class="sub">' + esc(w.subtitle) + '</p>' : '') + (meta ? '<dl class="meta">' + meta + '</dl>' : '') + '</header>' +
 
       (desc ? '<div class="d-desc">' + desc + '</div>' : '') +
-      (w.productionProcess ? '<section class="d-desc" aria-labelledby="production-process-title"><h3 id="production-process-title">제작 과정</h3><p>' + esc(w.productionProcess) + '</p></section>' : '') +
+      (w.productionProcess ? '<section aria-labelledby="production-process-title" style="display:flex;flex-wrap:wrap;gap:12px 5%;justify-content:space-between;margin-top:36px"><div class="d-desc" style="flex:1 1 32em;min-width:0;margin-top:0"><h3 id="production-process-title">제작 과정</h3><p>' + esc(w.productionProcess) + '</p></div>' + processTools + '</section>' : '') +
 
       '<div class="panel" id="dPanel"></div>' +
 
