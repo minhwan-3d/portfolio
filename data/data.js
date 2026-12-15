@@ -73,6 +73,7 @@ window.SITE_DATA = {
   "works": [
     {
       "id": "old-clock-workshop",
+      "productionProcess": "일부 오브젝트는 AI로 초안 메시를 생성한 뒤, 직접 리토폴로지해 최종 모델로 완성했습니다. 캐릭터와 일부 오브젝트는 처음부터 직접 모델링했습니다.",
       "category": "graduation",
       "title": "낡은 시계공방",
       "subtitle": "졸업작품 · Graduation Project",
