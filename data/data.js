@@ -6,9 +6,10 @@ window.SITE_DATA = {
   "hero": {
     "eyebrow": "3D ARTIST PORTFOLIO",
     "tagline": "3D Character · Environment · Props",
-    "image": "",
+    "image": "assets/hero.png",
     "workId": "old-clock-workshop"
   },
+  "marquee": ["GRADUATION PROJECT", "CHARACTER", "ENVIRONMENT", "WEAPON & PROPS", "AI"],
   "about": {
     "intro": [
       "안녕하세요. 게임 3D 아티스트를 목표로 하는 이민환입니다. 다양한 3D 제작 툴과 AI를 활용해 게임의 분위기에 어울리는 캐릭터와 소품을 모델링합니다."
