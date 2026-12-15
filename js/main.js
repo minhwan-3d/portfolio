@@ -493,6 +493,7 @@
       '<header class="d-head"><p class="eyebrow">' + esc(cat.title || '') + '</p><h2 id="dTitle">' + esc(w.title) + '</h2>' + (w.subtitle ? '<p class="sub">' + esc(w.subtitle) + '</p>' : '') + (meta ? '<dl class="meta">' + meta + '</dl>' : '') + '</header>' +
 
       (desc ? '<div class="d-desc">' + desc + '</div>' : '') +
+      (w.productionProcess ? '<section class="d-desc" aria-labelledby="production-process-title"><h3 id="production-process-title">제작 과정</h3><p>' + esc(w.productionProcess) + '</p></section>' : '') +
 
       '<div class="panel" id="dPanel"></div>' +
 
