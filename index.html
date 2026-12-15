@@ -16,6 +16,17 @@
 <link rel="stylesheet" href="css/style.css?v=design-20261215">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');var l=document.getElementById('loader');if(l)l.remove();document.documentElement.style.overflow=''},4500);</script>
 <style>
+  #dBody .soft-icon {
+    background: var(--bg3);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+    padding: 5px;
+  }
+  #dBody .soft-icon img[src$="/maya.png"] {
+    clip-path: polygon(30% 17.6%,73% 17.6%,76% 20%,76% 28%,80.5% 28%,80.5% 82.5%,27.5% 82.5%,25% 80%,25% 69%,19.5% 69%,19.5% 23.5%);
+  }
+  #dBody .soft-icon img[src$="/substance-painter.png"] { clip-path: inset(3% 1% round 23%); }
+  #dBody .soft-icon img[src$="/zbrush.png"],
+  #dBody .soft-icon img[src$="/unity.png"] { filter: invert(1); mix-blend-mode: screen; }
   #graduation { position: relative; isolation: isolate; overflow: hidden; }
   #graduation::before {
     content: ""; position: absolute; z-index: -1; inset: -32px; pointer-events: none;
