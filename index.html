@@ -16,6 +16,13 @@
 <link rel="stylesheet" href="css/style.css?v=design-20261215">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');var l=document.getElementById('loader');if(l)l.remove();document.documentElement.style.overflow=''},4500);</script>
 <style>
+  #graduation { position: relative; isolation: isolate; overflow: hidden; }
+  #graduation::before {
+    content: ""; position: absolute; z-index: -1; inset: -32px; pointer-events: none;
+    background: linear-gradient(105deg, #120f10a6, #151012db), url("clock-workshop-bg.png") center 38% / cover;
+    filter: blur(20px); opacity: .58;
+  }
+  #graduation .feature-info p, #graduation .feature-info .eyebrow { color: #c6bbb2; }
   #ai-game { position: relative; isolation: isolate; overflow: hidden; }
   #ai-game::before {
     content: ""; position: absolute; z-index: -1; inset: -32px;
